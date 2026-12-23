@@ -41,6 +41,8 @@ export default defineNuxtConfig({
         },
         { rel: "manifest", href: "/manifest.webmanifest" },
         { rel: "apple-touch-icon", href: "/pwa-180.png" },
+        { rel: "icon", type: "image/png", href: "/logo.png" },
+        { rel: "apple-touch-icon", href: "/logo.png" },
       ],
     },
   },
