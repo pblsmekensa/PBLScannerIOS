@@ -27,14 +27,20 @@ export default defineNuxtConfig({
           content: "width=device-width, initial-scale=1, viewport-fit=cover",
         },
         { name: "theme-color", content: "#0F1115" },
+        { name: "apple-mobile-web-app-capable", content: "yes" },
+        { name: "apple-mobile-web-app-title", content: "PBL Ticket Scanner" },
+        {
+          name: "apple-mobile-web-app-status-bar-style",
+          content: "black-translucent",
+        },
       ],
       link: [
         {
           rel: "stylesheet",
           href: "https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css",
         },
-        { rel: "icon", type: "image/png", href: "/logo.png" },
-        { rel: "apple-touch-icon", href: "/logo.png" },
+        { rel: "manifest", href: "/manifest.webmanifest" },
+        { rel: "apple-touch-icon", href: "/pwa-180.png" },
       ],
     },
   },
