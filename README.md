@@ -32,6 +32,11 @@ Untuk melakukan test, silahkan ke terminal dan jalankan <code>npm run dev</code>
 
 Website akan terbuka di port 3000/3001 di localhost, biasanya: <code>localhost:3001</code> atau <code>127.0.0.1:3001</code>
 
+## Membuat PWA
+Untuk membuat PWA (Pogressive Web App) anda harus mengunduh dependencies pillow: <code>pip i pillow</code>
+
+Lalu jalankan <code>python pwa.py</code>
+
 ## Update
 Sebelum memulai coding, ada baiknya untuk memperbarui data di lokal dengan cara:
 - Buka terminal dengan direktori folder proyek
