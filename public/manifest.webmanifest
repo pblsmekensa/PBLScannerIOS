@@ -1,6 +1,6 @@
 {
-  "name": "Pemindai Tiket",
-  "short_name": "Pemindai Tiket",
+  "name": "PBL Ticket Scanner",
+  "short_name": "PBL Ticket Scanner",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",

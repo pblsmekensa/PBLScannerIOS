@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Jalankan di root proyek Nuxt: python pwa_nuxt.py  (butuh: pip install pillow)"""
+
 import json
 from pathlib import Path
 from PIL import Image, ImageOps
@@ -16,9 +17,19 @@ for size in (180, 192, 512):
     bg.convert("RGB").save(public / f"pwa-{size}.png")
 
 manifest = {
-    "name": NAME, "short_name": NAME, "start_url": "/", "display": "standalone",
-    "orientation": "portrait", "background_color": COLOR, "theme_color": COLOR,
-    "icons": [{"src": f"/pwa-{s}.png", "sizes": f"{s}x{s}", "type": "image/png"} for s in (192, 512)],
+    "name": NAME,
+    "short_name": NAME,
+    "start_url": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": COLOR,
+    "theme_color": COLOR,
+    "icons": [
+        {"src": f"/pwa-{s}.png", "sizes": f"{s}x{s}", "type": "image/png"}
+        for s in (192, 512)
+    ],
 }
-(public / "manifest.webmanifest").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+(public / "manifest.webmanifest").write_text(
+    json.dumps(manifest, indent=2), encoding="utf-8"
+)
 print("Selesai: ikon dan manifest ada di public/")
