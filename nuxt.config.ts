@@ -19,7 +19,7 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: "Pemindai Tiket",
+      title: "PBL Ticket Scanner",
       htmlAttrs: { lang: "id" },
       meta: [
         {

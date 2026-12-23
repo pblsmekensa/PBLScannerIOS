@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from PIL import Image, ImageOps
 
-NAME, COLOR, SOURCE = "Pemindai Tiket", "#0F1115", "public/icon.png"
+NAME, COLOR, SOURCE = "PBL Ticket Scanner", "#0F1115", "public/icon.png"
 public = Path("public")
 
 src = Image.open(SOURCE).convert("RGBA")
