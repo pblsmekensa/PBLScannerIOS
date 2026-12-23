@@ -4,6 +4,7 @@ export default defineNuxtConfig({
   css: ["~/assets/main.css"],
   // Hanya untuk `npm run dev`. Di Pages, /api dan /socket.io ditangani folder functions/
   nitro: {
+    preset: "cloudflare-pages-static",
     devProxy: {
       "/api": { target: process.env.NUXT_API_URL, changeOrigin: true },
     },
