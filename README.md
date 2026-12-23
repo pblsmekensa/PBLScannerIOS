@@ -10,7 +10,7 @@ Kode sumber untuk backend <a href="https://pblsmekensa.pages.dev">pblsmekensa</a
 ## Petunjuk
 Sebelum memulai, Anda harus menyiapkan hal berikut:
 - NodeJS (https://nodejs.org/id/download)
-- Pemahaman terhadap NestJS
+- Pemahaman terhadap NuxtJS
 
 ### Clone
 Untuk berkontribusi ke dalam proyek ini, silahkan ikuti petunjuk berikut:
