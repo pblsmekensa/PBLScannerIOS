@@ -45,7 +45,7 @@ Sebelum memulai coding, ada baiknya untuk memperbarui data di lokal dengan cara:
 
 ## Pull Request
 Sudah selesai codingnya? waktunya pull request!
-- Sebelum pull request, silahkan ke file package.json > lalu naikkan versinya, misal jika sekarang versi 1.0.0 maka selanjutnya versi 1.0.1 (jangan pernah lupa!)
+- Sebelum pull request, silahkan ke file package.json > lalu naikkan versinya, misal jika sekarang versi 1.0.0 maka selanjutnya versi 1.0.1 (hanya berlaku jika ada perubahan krusial)
 - Buat branch Anda sendiri dengan cara <code>git checkout -b [nama-branch]</code>
 - Jalankan <code>git add .</code>
 - Lalu <code>git commit -m [pesan commit]</code>, gunakan commit message yang clear
