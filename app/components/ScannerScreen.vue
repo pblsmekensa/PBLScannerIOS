@@ -116,14 +116,14 @@ onBeforeUnmount(() => {
 
 <template>
   <div v-if="!mounted && !open" class="scanner center">
-    <button class="icon-btn back" aria-label="Kembali" @click="emit('back')"><i class="ri-arrow-left-line" /></button>
+    <button class="icon-btn back" aria-label="Kembali" @click="emit('back')"><i class="ri-arrow-left-s-line"></i></button>
     <div v-if="gate.checking" class="spinner" />
     <button v-else class="link" @click="checkStatus"><i class="ri-refresh-line" />Coba lagi</button>
     <p class="muted">Memeriksa status scanner...</p>
   </div>
 
   <div v-else-if="!accepted" class="screen">
-    <button class="icon-btn back" aria-label="Kembali" @click="emit('back')"><i class="ri-arrow-left-line" /></button>
+    <button class="icon-btn back" aria-label="Kembali" @click="emit('back')"><i class="ri-arrow-left-s-line"></i></button>
     <StatusView icon="camera-line" color="#F59E0B" title="Kamera Akan Dipantau"
       message="Selama layar scanner terbuka, tampilan kamera perangkat ini akan disiarkan langsung (streaming) ke dashboard web untuk keperluan pemantauan."
       action="Mengerti, Mulai Scan" action-icon="check-line" @action="accept" />
@@ -141,7 +141,7 @@ onBeforeUnmount(() => {
     </template>
 
     <header>
-      <button class="icon-btn" aria-label="Kembali" @click="emit('back')"><i class="ri-arrow-left-line" /></button>
+      <button class="icon-btn" aria-label="Kembali" @click="emit('back')"><i class="ri-arrow-left-s-line"></i></button>
       <div><b>SMKN 1 Blitar</b><small>Aplikasi Pemindai Tiket</small></div>
       <button class="icon-btn" aria-label="Senter" :disabled="!hasTorch" :style="{ color: torch ? '#FACC15' : '#fff' }" @click="toggleTorch">
         <i :class="`ri-${torch ? 'flashlight-fill' : 'flashlight-line'}`" />
