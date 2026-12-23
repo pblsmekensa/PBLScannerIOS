@@ -62,9 +62,12 @@ onMounted(async () => {
   <ScannerScreen v-else @back="goBack" />
 
   <div v-if="blocker" class="gate">
-    <StatusView v-if="blocker === 'blocked'" icon="forbid-line" color="#EF4444" title="Perangkat Diblokir"
-      :message="`Perangkat ini diblokir oleh admin dan tidak dapat memakai scanner.\n\nHubungi admin jika ini sebuah kesalahan.${gate.reason ? `\n\nAlasan: ${gate.reason}` : ''}`" />
-    <StatusView v-else-if="blocker === 'offline'" icon="wifi-off-line" color="#EF4444" title="Tidak ada koneksi internet"
+    <StatusView v-if="blocker === 'blocked'" icon="forbid-line" color="#EF4444"
+      :title="gate.reason.startsWith('Menunggu') ? 'Menunggu Persetujuan' : 'Perangkat Diblokir'"
+      :code="gate.reason.match(/Kode perangkat: (\w+)/)?.[1]"
+      :message="gate.reason.startsWith('Menunggu') ? 'Berikan kode di atas ke admin untuk disetujui.' : `Perangkat ini diblokir oleh admin dan tidak dapat memakai scanner.\n\nHubungi admin jika ini sebuah kesalahan.${gate.reason ? `\n\nAlasan: ${gate.reason}` : ''}`" />
+    <StatusView v-else-if="blocker === 'offline'" icon="wifi-off-line" color="#EF4444"
+      title="Tidak ada koneksi internet"
       message="Aplikasi membutuhkan internet untuk memeriksa tiket. Periksa koneksi Anda lalu coba lagi."
       action="Coba lagi" @action="checkConnection" />
     <StatusView v-else-if="blocker === 'update'" icon="download-cloud-line" color="#F59E0B" title="Update Diperlukan"

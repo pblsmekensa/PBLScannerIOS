@@ -29,10 +29,15 @@ let stats: Socket | undefined;
 let poll: ReturnType<typeof setTimeout> | undefined;
 
 // crypto.randomUUID tidak ada di http://IP-lokal, jadi pakai Math.random
+// hwId jadi kunci persetujuan perangkat, jadi harus acak secara kriptografis
 const randomId = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 function hwId() {
   let id = localStorage.getItem("hwId");
-  if (!id) localStorage.setItem("hwId", (id = `web-${randomId()}`));
+  if (!id) {
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    id = `web-${Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("")}`;
+    localStorage.setItem("hwId", id);
+  }
   return id;
 }
 
@@ -82,7 +87,10 @@ export function useScanner() {
     gate.checking = true;
     try {
       const res = await api("tickets/scannerStatus");
-      if (res.status === 403) block();
+      if (res.status === 403) {
+        const body = await res.json().catch(() => null);
+        block(String(body?.message ?? "").replace(/^Perangkat ini diblokir(: | oleh admin)/, ""));
+      }
       else if (res.ok) {
         const data = await res.json();
         gate.blocked = false;
