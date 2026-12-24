@@ -1,7 +1,7 @@
 {
   "name": "pblticketscanner-ios",
   "description": "kode sumber scanner untuk ios berbasis PWA",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "pblsmekensa org",
   "main": "index.js",
   "repository": {

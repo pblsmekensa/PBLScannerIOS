@@ -1,8 +1,10 @@
 <script setup lang="ts">
 const { gate, blocker, version, init, checkStatus, checkConnection } = useScanner();
-// iPadOS memakai user agent "Macintosh", jadi dibedakan lewat layar sentuh
-const ua = navigator.userAgent;
-const allowed = import.meta.dev || /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+// Khusus iPhone: user agent iPhone dan sisi layar terpendek selebar ponsel.
+// window.screen dipakai karena nama `screen` sudah dipakai ref di bawah.
+const MAX_PHONE_WIDTH = 500;
+const shortSide = Math.min(window.screen.width, window.screen.height);
+const allowed = import.meta.dev || (/iPhone/.test(navigator.userAgent) && shortSide <= MAX_PHONE_WIDTH);
 const screen = ref<"splash" | "home" | "scanner">("splash");
 const opening = ref(false);
 const logo = ref("/api/configs/getHomeIcon");
@@ -35,8 +37,8 @@ onMounted(async () => {
 </script>
 
 <template>
-  <StatusView v-if="!allowed" icon="apple-line" color="#F59E0B" title="Khusus iPhone dan iPad"
-    message="Web scanner ini hanya bisa dibuka di iOS. Pengguna Android silakan memakai aplikasinya." />
+  <StatusView v-if="!allowed" icon="apple-line" color="#F59E0B" title="Khusus iPhone"
+    message="Web scanner ini hanya bisa dibuka di iPhone. Pengguna Android silakan memakai aplikasinya." />
 
   <div v-else-if="screen === 'splash'" class="screen center">
     <img src="/icon.png" alt="" class="splash-icon" />
